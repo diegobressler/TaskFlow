@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using TaskFlow.Communication.Requests;
+using TaskFlow.Communication.Responses;
 using TaskFlow.Services.Tasks.Create;
 using TaskFlow.Services.Tasks.Delete;
 using TaskFlow.Services.Tasks.GetAll;
@@ -32,6 +33,8 @@ namespace TaskFlow.API.Controllers
 
         [HttpGet]
         [Route("{id:guid}")]
+        [ProducesResponseType(typeof(ResponseTaskJson), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
         public IActionResult GetById(
             [FromServices] IGetTaskByIdService service,
             [FromRoute] Guid id)
