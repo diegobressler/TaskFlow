@@ -1,8 +1,14 @@
+using TaskFlow.Infrastructure;
+using TaskFlow.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+builder.Services.AddServices();
+builder.Services.AddInfrastructure();
 
 var app = builder.Build();
 

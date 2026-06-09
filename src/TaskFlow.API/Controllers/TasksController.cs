@@ -1,4 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
+using TaskFlow.Communication.Requests;
+using TaskFlow.Services.Tasks.Create;
+using TaskFlow.Services.Tasks.Delete;
+using TaskFlow.Services.Tasks.GetAll;
+using TaskFlow.Services.Tasks.GetById;
+using TaskFlow.Services.Tasks.Update;
 
 namespace TaskFlow.API.Controllers
 {
@@ -6,5 +12,46 @@ namespace TaskFlow.API.Controllers
     [ApiController]
     public class TasksController : ControllerBase
     {
+        [HttpPost]
+        public IActionResult Create(
+            [FromServices] ICreateTaskService service,
+            [FromBody] RequestTaskJson request)
+        {
+            throw new NotImplementedException();
+        }
+
+        [HttpGet]
+        public IActionResult GetAll([FromServices] IGetAllTasksService service)
+        {
+            throw new NotImplementedException();
+        }
+
+        [HttpGet]
+        [Route("{id:guid}")]
+        public IActionResult GetById(
+            [FromServices] IGetTaskByIdService service,
+            [FromRoute] Guid id)
+        {
+            throw new NotImplementedException();
+        }
+
+        [HttpPut]
+        [Route("{id:guid}")]
+        public IActionResult Update(
+            [FromServices] IUpdateTaskService service,
+            [FromRoute] Guid id,
+            [FromBody] RequestTaskJson request)
+        {
+            throw new NotImplementedException();
+        }
+
+        [HttpDelete]
+        [Route("{id:guid}")]
+        public IActionResult Delete(
+            [FromServices] IDeleteTaskService service,
+            [FromRoute] Guid id)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
