@@ -53,6 +53,9 @@ namespace TaskFlow.API.Controllers
             return Ok(response);
         }
 
+        /// <summary>
+        /// Exclui uma tarefa pelo ID.
+        /// </summary>
         [HttpDelete]
         [Route("{id:guid}")]
         public IActionResult Delete(
