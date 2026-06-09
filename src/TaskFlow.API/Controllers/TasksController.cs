@@ -36,7 +36,9 @@ namespace TaskFlow.API.Controllers
             [FromServices] IGetTaskByIdService service,
             [FromRoute] Guid id)
         {
-            throw new NotImplementedException();
+            var response = service.Execute(id);
+
+            return Ok(response);
         }
 
         [HttpPut]
