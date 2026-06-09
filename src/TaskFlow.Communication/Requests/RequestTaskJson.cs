@@ -8,6 +8,6 @@ namespace TaskFlow.Communication.Requests
         public string? Description { get; set; }
         public TaskPriority Priority { get; set; }
         public DateTime DueDate { get; set; }
-        public TaskStatus Status { get; set; }
+        public TaskItemStatus Status { get; set; }
     }
 }
