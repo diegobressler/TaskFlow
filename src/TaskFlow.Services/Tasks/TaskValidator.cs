@@ -14,6 +14,12 @@ namespace TaskFlow.Services.Tasks
             RuleFor(task => task.Description)
                 .MaximumLength(500).WithMessage("Description must have a maximum of 500 characters!")
                 .When(task => string.IsNullOrWhiteSpace(task.Description) == false);
+
+            RuleFor(task => task.Priority)
+                .IsInEnum().WithMessage("Priority must be high, medium or low!");
+
+            RuleFor(task => task.Status)
+                .IsInEnum().WithMessage("Status must be pending, inProgress or completed!");
         }
     }
 }
