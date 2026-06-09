@@ -14,6 +14,8 @@ namespace TaskFlow.API.Controllers
     public class TasksController : ControllerBase
     {
         [HttpPost]
+        [ProducesResponseType(typeof(ResponseRegisteredTaskJson), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
         public IActionResult Create(
             [FromServices] ICreateTaskService service,
             [FromBody] RequestTaskJson request)
