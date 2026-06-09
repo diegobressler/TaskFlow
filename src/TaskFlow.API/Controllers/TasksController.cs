@@ -67,6 +67,8 @@ namespace TaskFlow.API.Controllers
         /// </summary>
         [HttpDelete]
         [Route("{id:guid}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
         public IActionResult Delete(
             [FromServices] IDeleteTaskService service,
             [FromRoute] Guid id)
