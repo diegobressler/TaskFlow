@@ -16,6 +16,8 @@ namespace TaskFlow.Services.Tasks.Update
 
         public ResponseTaskJson Execute(Guid id, RequestTaskJson request)
         {
+            TaskValidationHelper.Validate(request);
+
             var task = _repository.GetById(id);
 
             if (task is null)

@@ -16,6 +16,8 @@ namespace TaskFlow.Services.Tasks.Create
 
         public ResponseRegisteredTaskJson Execute(RequestTaskJson request)
         {
+            TaskValidationHelper.Validate(request);
+
             var task = new TaskItem
             {
                 Id = Guid.NewGuid(),
