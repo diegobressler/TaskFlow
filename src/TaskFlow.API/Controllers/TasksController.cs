@@ -25,7 +25,9 @@ namespace TaskFlow.API.Controllers
         [HttpGet]
         public IActionResult GetAll([FromServices] IGetAllTasksService service)
         {
-            throw new NotImplementedException();
+            var response = service.Execute();
+
+            return Ok(response);
         }
 
         [HttpGet]
