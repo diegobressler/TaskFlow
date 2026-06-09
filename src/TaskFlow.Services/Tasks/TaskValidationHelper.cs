@@ -15,5 +15,16 @@ namespace TaskFlow.Services.Tasks
                 throw new ErrorOnValidationException(errorMessages);
             }
         }
+
+        public static void ValidateForCreate(RequestTaskJson request)
+        {
+            var result = new CreateTaskValidator().Validate(request);
+
+            if (result.IsValid == false)
+            {
+                var errorMessages = result.Errors.Select(error => error.ErrorMessage).ToList();
+                throw new ErrorOnValidationException(errorMessages);
+            }
+        }
     }
 }

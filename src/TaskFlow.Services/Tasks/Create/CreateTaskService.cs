@@ -16,7 +16,7 @@ namespace TaskFlow.Services.Tasks.Create
 
         public ResponseRegisteredTaskJson Execute(RequestTaskJson request)
         {
-            TaskValidationHelper.Validate(request);
+            TaskValidationHelper.ValidateForCreate(request);
 
             var task = new TaskItem
             {
