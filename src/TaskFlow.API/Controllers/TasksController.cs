@@ -17,7 +17,9 @@ namespace TaskFlow.API.Controllers
             [FromServices] ICreateTaskService service,
             [FromBody] RequestTaskJson request)
         {
-            throw new NotImplementedException();
+            var response = service.Execute(request);
+
+            return Created(string.Empty, response);
         }
 
         [HttpGet]
