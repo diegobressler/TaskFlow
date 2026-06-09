@@ -48,7 +48,9 @@ namespace TaskFlow.API.Controllers
             [FromRoute] Guid id,
             [FromBody] RequestTaskJson request)
         {
-            throw new NotImplementedException();
+            var response = service.Execute(id, request);
+
+            return Ok(response);
         }
 
         [HttpDelete]
@@ -57,7 +59,9 @@ namespace TaskFlow.API.Controllers
             [FromServices] IDeleteTaskService service,
             [FromRoute] Guid id)
         {
-            throw new NotImplementedException();
+            service.Execute(id);
+
+            return NoContent();
         }
     }
 }
