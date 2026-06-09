@@ -1,5 +1,6 @@
 using TaskFlow.Communication.Responses;
 using TaskFlow.Domain.Repositories;
+using TaskFlow.Exception;
 using TaskFlow.Exception.ExceptionsBase;
 
 namespace TaskFlow.Services.Tasks.GetById
@@ -19,7 +20,7 @@ namespace TaskFlow.Services.Tasks.GetById
 
             if (task is null)
             {
-                throw new NotFoundException("Task not found!");
+                throw new NotFoundException(ResourceErrorMessages.TASK_NOT_FOUND);
             }
 
             return new ResponseTaskJson

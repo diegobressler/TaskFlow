@@ -1,4 +1,5 @@
 using TaskFlow.Domain.Repositories;
+using TaskFlow.Exception;
 using TaskFlow.Exception.ExceptionsBase;
 
 namespace TaskFlow.Services.Tasks.Delete
@@ -18,7 +19,7 @@ namespace TaskFlow.Services.Tasks.Delete
 
             if (task is null)
             {
-                throw new NotFoundException("Task not found!");
+                throw new NotFoundException(ResourceErrorMessages.TASK_NOT_FOUND);
             }
 
             _repository.Delete(id);

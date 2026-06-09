@@ -1,5 +1,6 @@
 using FluentValidation;
 using TaskFlow.Communication.Requests;
+using TaskFlow.Exception;
 
 namespace TaskFlow.Services.Tasks
 {
@@ -10,7 +11,7 @@ namespace TaskFlow.Services.Tasks
             Include(new TaskValidator());
 
             RuleFor(task => task.DueDate)
-                .GreaterThan(DateTime.UtcNow).WithMessage("Due date cannot be in the past!");
+                .GreaterThan(DateTime.UtcNow).WithMessage(ResourceErrorMessages.DUE_DATE_CANNOT_BE_IN_PAST);
         }
     }
 }
