@@ -26,6 +26,7 @@ namespace TaskFlow.API.Controllers
         }
 
         [HttpGet]
+        [ProducesResponseType(typeof(ResponseTasksJson), StatusCodes.Status200OK)]
         public IActionResult GetAll([FromServices] IGetAllTasksService service)
         {
             var response = service.Execute();
@@ -48,6 +49,9 @@ namespace TaskFlow.API.Controllers
 
         [HttpPut]
         [Route("{id:guid}")]
+        [ProducesResponseType(typeof(ResponseTaskJson), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
         public IActionResult Update(
             [FromServices] IUpdateTaskService service,
             [FromRoute] Guid id,
